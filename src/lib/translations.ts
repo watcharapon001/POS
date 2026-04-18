@@ -14,13 +14,25 @@ export const translations = {
       qrPay: "QR Pay",
       charge: "Charge",
       clearCart: "Clear Cart",
+      applyDiscount: "Apply Discount",
+      discountCode: "Discount Code",
+      discount: "Discount",
+      invalidCode: "Invalid Code",
+      memberSearch: "Member Phone...",
+      points: "Points",
+      openShift: "Open Shift",
+      closeShift: "Close Shift",
+      openingCash: "Opening Cash",
+      closingCash: "Closing Cash",
+      cashDrawer: "Cash Drawer",
       admin: "Admin",
       logout: "Log Out",
       processing: "Processing...",
       showQrCode: "Show QR Code",
       emptyCartText1: "Your cart is feeling light",
       emptyCartText2: "Tap a product to start an order",
-      switchLang: "TH"
+      switchLang: "TH",
+      branch: "Select Branch"
     },
     receipt: {
       paidSuccessfully: "Paid successfully",
@@ -32,6 +44,8 @@ export const translations = {
       amount: "Amount",
       total: "Total",
       thankYou: "Thank you for your purchase!",
+      earnedPoints: "Points Earned:",
+      totalPoints: "Total Points:",
       startNewSale: "Start New Sale"
     },
     qr: {
@@ -55,13 +69,25 @@ export const translations = {
       qrPay: "สแกนจ่าย",
       charge: "ชำระเงิน",
       clearCart: "ล้างตะกร้า",
+      applyDiscount: "ใส่โค้ดส่วนลด",
+      discountCode: "โค้ดส่วนลด",
+      discount: "ส่วนลด",
+      invalidCode: "ระบุโค้ดไม่ถูกต้อง",
+      memberSearch: "เบอร์โทรศัพท์สมาชิก...",
+      points: "แต้ม",
+      openShift: "เปิดกะ",
+      closeShift: "ปิดกะ",
+      openingCash: "เงินทอนเริ่มต้น",
+      closingCash: "เงินสดที่ปิดกะ",
+      cashDrawer: "ลิ้นชักเก็บเงิน",
       admin: "หลังบ้าน",
       logout: "ออกระบบ",
       processing: "กำลังประมวลผล...",
       showQrCode: "แสดงคิวอาร์โค้ด",
       emptyCartText1: "ตะกร้าสินค้ายังว่างเปล่า",
       emptyCartText2: "แตะที่สินค้าเพื่อเริ่มการขาย",
-      switchLang: "EN"
+      switchLang: "EN",
+      branch: "เลือกสาขา"
     },
     receipt: {
       paidSuccessfully: "ชำระเงินสำเร็จ",
@@ -73,6 +99,8 @@ export const translations = {
       amount: "ราคา",
       total: "ยอดสุทธิ",
       thankYou: "ขอบคุณที่ใช้บริการครับ!",
+      earnedPoints: "แต้มที่ได้รับ:",
+      totalPoints: "แต้มสะสมทั้งหมด:",
       startNewSale: "เริ่มการขายใหม่"
     },
     qr: {

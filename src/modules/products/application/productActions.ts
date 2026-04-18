@@ -4,23 +4,32 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 
-export async function getProducts() {
+export async function getProducts(branchId?: string) {
   const cookieStore = await cookies()
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: { getAll: () => cookieStore.getAll(), setAll: () => {} },
     db: { schema: 'pos' }
   })
   
-  const { data, error } = await supabase
+  let query = supabase
     .from('products')
     .select(`
       *,
       categories (
         id,
         name
+      ),
+      branches (
+        id,
+        name
       )
     `)
-    .order('created_at', { ascending: false })
+  
+  if (branchId) {
+    query = query.eq('branch_id', branchId)
+  }
+
+  const { data, error } = await query.order('created_at', { ascending: false })
     
   if (error) throw new Error(error.message)
   return data || []
@@ -32,6 +41,8 @@ export async function addProduct(formData: FormData) {
   const stock = parseInt(formData.get('stock') as string, 10)
   const barcode = formData.get('barcode') as string
   const category_id = formData.get('category_id') as string
+
+  const branch_id = formData.get('branch_id') as string
 
   if (!name || isNaN(price) || isNaN(stock)) return
 
@@ -46,7 +57,8 @@ export async function addProduct(formData: FormData) {
     price,
     stock,
     barcode: barcode || null,
-    category_id: category_id || null
+    category_id: category_id || null,
+    branch_id: branch_id || null
   })
   
   if (error) console.error("Error creating product", error)
